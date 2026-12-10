@@ -1,45 +1,87 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Music Shelf | Rishav Raj</title>
-    <link rel="stylesheet" href="utility.css">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Spotify Cloner is an independent music discovery demo built by Rishav Raj for learning.">
+    <meta name="theme-color" content="#141614">
+    <title>Spotify Cloner | Music discovery demo</title>
+    <link rel="icon" type="image/svg+xml" href="img/cloner.svg">
     <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
 </head>
+<body>
+    <a class="skip" href="#main">Skip to content</a>
 
-<body id="home">
-    <header class="demo-notice">
-        <strong>This is just a clone.</strong>
-        <span>An unofficial Spotify-inspired demo by Rishav Raj.</span>
+    <div class="notice">
+        <strong>This is just a learning clone.</strong>
+        <span>Independent demo by Rishav Raj.</span>
+    </div>
+
+    <header class="topbar">
+        <a class="brand" href="index.html" aria-label="Spotify Cloner home">
+            <img src="img/cloner.svg" alt="" width="37" height="37">
+            <span>Spotify Cloner</span>
+        </a>
+        <label class="search">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" width="20" height="20"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg>
+            <input id="search" type="search" aria-label="Search demo tracks and artists" placeholder="Search tracks or artists" autocomplete="off">
+        </label>
+        <a class="source-link" href="https://github.com/rishavraj-cphead/Spotify-Clone">View source ↗</a>
     </header>
 
-    <div class="container flex">
-        <aside class="left">
-            <nav class="home bg-grey rounded p-1" aria-label="Main navigation">
-                <p class="logo">Music Shelf</p>
-                <ul>
-                    <li><a href="#home"><img class="invert" src="home.svg" alt="">Home</a></li>
-                    <li><a href="#library"><img class="invert" src="playlist.svg" alt="">Library</a></li>
-                </ul>
+    <div class="dashboard">
+        <aside class="sidebar" aria-label="Library">
+            <nav aria-label="Browse">
+                <a class="nav-link" href="#discover">Discover</a>
+                <a class="nav-link" href="#artists">Artists</a>
             </nav>
-
-            <footer class="footer">
-                <a href="https://github.com/rishavraj-cphead/Spotify-Clone">View source on GitHub</a>
-            </footer>
+            <section class="library" aria-labelledby="library-heading">
+                <h2 id="library-heading">Your library</h2>
+                <p id="library-empty">Save a track to find it here.</p>
+                <ul id="saved-tracks" class="saved-tracks"></ul>
+            </section>
+            <a class="attribution" href="https://open.spotify.com/" aria-label="Inspired by Spotify. Open the official Spotify site.">
+                <img src="lovo.svg" alt="" width="23" height="23">
+                <span>Inspired by Spotify ↗</span>
+            </a>
         </aside>
 
-        <main class="right bg-grey rounded">
-            <div class="header">
-                <h1>Music library</h1>
-            </div>
-            <section class="library" id="library" aria-labelledby="library-title">
-                <h2 id="library-title">Your library</h2>
-                <p>There are no tracks in this demo.</p>
+        <main id="main">
+            <section class="hero" id="discover" aria-labelledby="hero-title">
+                <div class="hero-content">
+                    <p class="hero-genre">Indie · Electronic · Acoustic</p>
+                    <h1 id="hero-title">Find your next favorite.</h1>
+                    <a class="primary-link" href="#tracks">Explore tracks <span aria-hidden="true">↓</span></a>
+                </div>
+                <div class="hero-art" aria-hidden="true"></div>
             </section>
+
+            <p id="catalog-status" class="sr-only" role="status"></p>
+            <section class="catalog-section" id="tracks" aria-labelledby="tracks-heading">
+                <div class="section-heading">
+                    <h2 id="tracks-heading">Fresh picks</h2>
+                    <div class="filters" id="filters" aria-label="Filter tracks by genre">
+                        <button type="button" data-genre="all" aria-pressed="true">All</button>
+                        <button type="button" data-genre="indie" aria-pressed="false">Indie</button>
+                        <button type="button" data-genre="electronic" aria-pressed="false">Electronic</button>
+                        <button type="button" data-genre="acoustic" aria-pressed="false">Acoustic</button>
+                    </div>
+                </div>
+                <ul class="track-grid" id="track-grid"></ul>
+                <p class="empty" id="no-tracks" hidden>No tracks match your filters.</p>
+            </section>
+
+            <section class="catalog-section" id="artists" aria-labelledby="artists-heading">
+                <div class="section-heading">
+                    <h2 id="artists-heading">Artists to discover</h2>
+                </div>
+                <ul class="artist-grid" id="artist-grid"></ul>
+                <p class="empty" id="no-artists" hidden>No artists match your search.</p>
+            </section>
+            <noscript><p class="empty">Enable JavaScript to view the demo catalog.</p></noscript>
+            <footer class="catalog-footer">Fictional tracks and artist profiles.</footer>
         </main>
     </div>
 </body>
-
 </html>
